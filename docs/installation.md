@@ -1,4 +1,8 @@
-# Install WhyMemo from a local checkout
+# Install WhyMemo
+
+For a personal installation from GitHub, follow the
+[quick start](../README.md#quick-start). This guide covers Engram setup,
+local checkouts, manual copies, and troubleshooting.
 
 The pilot uses self-contained skills and one private Engram store. Installing
 the skill makes the instructions available to a client. Connecting Engram
@@ -6,8 +10,9 @@ lets that client retrieve and save decisions. Both steps are necessary.
 
 These commands target a fresh Linux x86-64 setup. The [installation trial](plans/03-results.md)
 used Codex CLI 0.166.0 and Claude Code 2.1.220. Use either
-client or both. Other versions, macOS, Windows, and remote installs are
-unverified. Start with a synthetic project and normal client permissions.
+client or both. [GitHub installation checks](plans/07-distribution.md)
+covered personal copies from `main`. Tagged releases, macOS, and Windows
+remain unverified. Start with a synthetic project and normal client permissions.
 
 ## Connect Engram
 

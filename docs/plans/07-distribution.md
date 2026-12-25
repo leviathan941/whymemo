@@ -1,6 +1,7 @@
 # Phase 07 · Distribution readiness
 
-**Status — planned.** Prepare a reviewable release candidate locally.
+**Status — prototype installation verified from GitHub.** Release preparation
+and publication remain open.
 Use the [evaluation findings](06-results.md) when describing support.
 Publication, tags on a remote, and changes to user profiles require
 separate authorization.
@@ -33,6 +34,12 @@ and a rollback procedure that preserves user data. Stop before publishing
 unless the user authorizes the release.
 
 ## WM-072 · Verify authorized distribution
+
+On Linux, Skills CLI 1.12.2 with telemetry disabled listed all three skills
+from the public default branch at `e6eca12`. In fresh
+Codex and Claude Code profiles, both core-only and full-set personal installs
+with `--copy` matched the source files. This checked package contents only.
+Repeat for the release tag after authorization.
 
 - [ ] After authorization, publish only the agreed revision and tag.
   Verify GitHub release contents, Skills CLI listing, selected and complete

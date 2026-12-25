@@ -3,9 +3,11 @@
 Engineering memory for AI coding agents. Preserve decisions, rejected
 alternatives, and the reasoning behind them across sessions and checkouts.
 
-**Pre-alpha.** The WhyMemo skills work with local
-[Engram](https://github.com/Gentleman-Programming/engram) memory. The pilot
-covers Codex CLI and Claude Code on Linux. No release has shipped.
+> [!IMPORTANT]
+> **Experimental prototype.** Installing from GitHub pulls the current
+> `main` branch. Skill behavior, setup, and record formats may change
+> without backward compatibility. Use a separate [Engram](https://github.com/Gentleman-Programming/engram)
+> store while evaluating WhyMemo. Tested on Linux with Codex CLI and Claude Code.
 
 | Skill | When to use it |
 | --- | --- |
@@ -28,24 +30,35 @@ and reopen the question.
 
 ## Quick start
 
-1. [Connect Engram](docs/installation.md#connect-engram) to your client.
-   Both clients can share one private store. No cloud account or hooks are
-   required for Engram.
-2. From a local WhyMemo checkout containing `skills/whymemo/SKILL.md`, run
-   **one** command for your client. These install a personal copy. Check
-   for an existing copy first. A [manual install](docs/installation.md#manual-copy)
-   works without Node.js.
+### 1. Connect Engram
+
+[Set up local memory](docs/installation.md#connect-engram) on each machine.
+Both clients on the same machine can share one private store. Installing
+the skills on another machine does not transfer your saved decisions.
+
+### 2. Install from GitHub
+
+With Node.js and `npx` available, run the command for your client from any
+directory. This installs a personal copy of the core skill. Review the
+destination before confirming.
 
 ```sh
 # Codex
-DISABLE_TELEMETRY=1 npx skills@latest add "$PWD" --skill whymemo -a codex -g --copy
+DISABLE_TELEMETRY=1 npx skills@latest add leviathan941/whymemo --skill whymemo -a codex -g --copy
 
 # Claude Code
-DISABLE_TELEMETRY=1 npx skills@latest add "$PWD" --skill whymemo -a claude-code -g --copy
+DISABLE_TELEMETRY=1 npx skills@latest add leviathan941/whymemo --skill whymemo -a claude-code -g --copy
 ```
 
-3. Start a fresh session in your target Git project. Use `$whymemo` in
-   Codex or `/whymemo` in Claude Code. Try the following in a test project.
+To include import and audit, replace `--skill whymemo` with
+`--skill whymemo whymemo-import whymemo-audit`. You can also
+[install from a checkout](docs/installation.md#install-the-skill) or
+[copy the skill manually](docs/installation.md#manual-copy) without Node.js.
+
+### 3. Try it across sessions
+
+Start a fresh session in a test Git project. Use `$whymemo` in Codex or
+`/whymemo` in Claude Code.
 
 > $whymemo We agreed to keep callback delivery inline because the caller
 > owns the receiver until return. Record this final no-change decision
@@ -59,8 +72,8 @@ Use your client's invocation prefix in both sessions.
 
 Check that the answer recovers the rationale and the trigger. If delivery
 has changed, the agent should explain why the old reasoning may no longer
-hold. Routine recall never scans past conversations. The optional
-[history importer](docs/import.md) installs separately.
+hold. Routine recall never scans past conversations. To bring in earlier
+decisions, explicitly invoke the optional [history importer](docs/import.md).
 
 ## Limits
 
