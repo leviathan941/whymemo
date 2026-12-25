@@ -54,9 +54,15 @@ class SyntheticSkillTest(unittest.TestCase):
         self.assertIn("missing SKILL.md", "\n".join(self.checks.run()))
 
     def test_import_needs_both_client_guards(self) -> None:
-        folder = self.skill.rename(self.skill.with_name("whymemo-import"))
+        self.check_client_guards(name="whymemo-import")
+
+    def test_audit_needs_both_client_guards(self) -> None:
+        self.check_client_guards(name="whymemo-audit")
+
+    def check_client_guards(self, name: str) -> None:
+        folder = self.skill.rename(self.skill.with_name(name))
         manifest = folder / "SKILL.md"
-        body = VALID.replace("name: sample", "name: whymemo-import")
+        body = VALID.replace("name: sample", f"name: {name}")
         manifest.write_text(body, encoding="utf-8")
         self.assertIn("disable-model-invocation", "\n".join(self.checks.run()))
         manifest.write_text(

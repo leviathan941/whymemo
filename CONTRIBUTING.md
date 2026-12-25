@@ -27,8 +27,8 @@ YAML and text files, and local Markdown link and image paths. They skip
 remote URLs, heading fragments, and examples inside fenced code blocks.
 
 The suite creates disposable synthetic skill directories under `.local/`.
-It validates both real skills and exercises the import ledger in temporary
-homes. For the importer it checks Claude Code's `disable-model-invocation`
+It validates the packaged skills and exercises the import ledger in temporary
+homes. For import and audit it checks Claude Code's `disable-model-invocation`
 extension separately before passing the remaining metadata to `skills-ref`.
 It also verifies the Codex opt-in policy. Standalone generic validators
 may reject the Claude-specific field. A missing production skill
@@ -67,9 +67,9 @@ database location, disables update checks, and starts a standalone stdio
 server. It saves a synthetic decision, searches for it, checks the owner
 and full body, then updates it and verifies the earlier version. It stops
 the server and removes its temporary directory. Additional tests cover
-interrupted import, wrong project updates, stale reads and size limits.
-The suite does not configure
-clients or exercise live models.
+interrupted import, wrong project updates, stale reads, size limits,
+and bounded audit reads against a disposable store. The suite does not
+configure clients or exercise live models.
 
 ## Before submitting
 

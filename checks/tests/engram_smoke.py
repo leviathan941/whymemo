@@ -189,3 +189,33 @@ class EngramSmokeTest(unittest.IsolatedAsyncioTestCase):
             topic_key="demo1/queue/oversize", capture_prompt=False,
         )
         self.assertTrue(large["truncation"]["truncated"])
+
+    async def test_audit_search_is_bounded_and_preserves_knowledge(self) -> None:
+        # The core profile limits each search to 20 results without a cursor.
+        limit = 20
+        for index in range(limit + 1):
+            key = f"demo1/fixture/{index}"
+            await self.call(
+                name="mem_save", title=f"Case {index}", type="decision",
+                topic_key=key, content=f"Key: {key}\n{CONTENT}", capture_prompt=False,
+            )
+        snapshot = self.home / "observations.json"
+        self.cli("export", str(snapshot), "--project", PROJECT)
+        before = json.loads(snapshot.read_bytes())
+        self.assertEqual(len(before["observations"]), limit + 1)
+
+        hits = await self.call(
+            name="mem_search", project=PROJECT, query="98137",
+            response_format="compact", limit=limit + 1,
+        )
+        self.assertEqual(len({hit["sync_id"] for hit in hits["results"]}), limit)
+        for hit in hits["results"]:
+            self.assertEqual(hit["project"], PROJECT)
+            record = await self.call(name="mem_get_observation", id=hit["id"])
+            self.assertIn(f"Key: {hit['topic_key']}\n", record["result"])
+            self.assertIn(f"Project: {PROJECT}", record["result"])
+
+        self.cli("export", str(snapshot), "--project", PROJECT)
+        after = json.loads(snapshot.read_bytes())
+        for field in ("observations", "relations", "prompts", "sessions"):
+            self.assertEqual(before.get(field), after.get(field), field)

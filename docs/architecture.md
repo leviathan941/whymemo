@@ -26,6 +26,11 @@ checkpoint. Engram remains the only source of engineering knowledge.
 The ledger cannot atomically commit provider changes. The importer stages
 record keys before a write and reconciles each key when resuming.
 
+The optional [audit skill](audit.md) uses scoped search and full record
+reads without requiring the core or import skill. It reports the limits
+of the inspected set. Only an explicitly approved edit uses the update
+operation. The audit never changes import checkpoints or provider judgments.
+
 ## Decision procedure
 
 1. Establish the project and read/write permissions. Preserve a reviewer's

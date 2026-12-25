@@ -71,7 +71,7 @@ class RepositoryChecks:
             metadata, _ = parse_frontmatter(content=manifest)
         except ParseError as error:
             return [str(error)]
-        if skill.name == "whymemo-import":
+        if skill.name in {"whymemo-import", "whymemo-audit"}:
             # Validate Claude's extension separately from the standard fields.
             if metadata.pop("disable-model-invocation", None) != "true":
                 return ["Claude Code requires disable-model-invocation: true"]

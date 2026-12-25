@@ -11,6 +11,7 @@ covers Codex CLI and Claude Code on Linux. No release has shipped.
 | --- | --- |
 | [whymemo](skills/whymemo/SKILL.md) | Recall a decision, check its assumptions, or preserve a significant choice. |
 | [whymemo-import](docs/import.md) | Explicitly import selected conversations or supplied material. Requires Python 3.11+ for progress tracking. |
+| [whymemo-audit](docs/audit.md) | Check existing decisions for changed assumptions, conflicts, and due follow-ups. Reports only by default. |
 
 ## What should an agent remember?
 

@@ -1,16 +1,19 @@
 # Phase 05 · Explicit memory audit
 
-**Status — planned.** Build a separately installable `whymemo-audit` for the
+**Status — verified locally on synthetic records.** See the [trial results](05-results.md),
+[audit guide](../audit.md), and [evaluation plan](06-evaluation.md).
+
+Build a separately installable `whymemo-audit` for the
 [review and privacy requirements](../specification.md#explicit-audit-and-privacy).
 Use synthetic stores and include records created by explicit import.
 
 ## WM-050 · Scope and evidence
 
-- [ ] Verify explicit-only invocation in Codex and Claude Code, independently
+- [x] Verify explicit-only invocation in Codex and Claude Code, independently
   and alongside other skills. Default to reporting findings without writes.
-- [ ] Scope the audit to a confirmed project or requested subset. Check
+- [x] Scope the audit to a confirmed project or requested subset. Check
   coverage of available provider operations, limits, and incomplete results.
-- [ ] Find unfinished choices, missing rationale, contradicted facts, likely
+- [x] Find unfinished choices, missing rationale, contradicted facts, likely
   duplicates, and deferrals whose triggers are now observable.
 
 **Acceptance.** Distinguish an empty result from unavailable evidence and
@@ -18,11 +21,11 @@ a bounded sample from a complete inventory. Do not scan old chats.
 
 ## WM-051 · Reconsideration
 
-- [ ] Trace dependencies and successors. Check changes in branch conditions,
+- [x] Trace dependencies and successors. Check changes in branch conditions,
   contracts, code and documentation before challenging a prior choice.
-- [ ] Preserve valid exceptions. Separate newer evidence from authority to
+- [x] Preserve valid exceptions. Separate newer evidence from authority to
   replace a decision. Test conflicting sources, broken links and cycles.
-- [ ] Include a suspected relationship raised by the provider for distinct
+- [x] Include a suspected relationship raised by the provider for distinct
   branch-specific choices. Test core-only behavior.
 
 **Acceptance.** Explain why each material finding warrants attention,
@@ -30,11 +33,11 @@ with references and uncertainty. Avoid recommending a repeated fix.
 
 ## WM-052 · Maintenance and evaluation handoff
 
-- [ ] Keep review findings separate from approved edits. Recheck ownership,
+- [x] Keep review findings separate from approved edits. Recheck ownership,
   current contents, and write permissions before changes. Verify read-back.
-- [ ] Test stale writes, withheld confirmation and read-only callers.
+- [x] Test stale writes, withheld confirmation and read-only callers.
   Never automatically purge records or progress.
-- [ ] Document standalone installation, audit examples, and limitations.
+- [x] Document standalone installation, audit examples, and limitations.
   Run contributor checks and plan the comparison against both baselines.
 
 **Acceptance.** A report-only audit leaves knowledge unchanged. Any
