@@ -65,7 +65,8 @@ hold. Routine recall never scans past conversations. The optional
 ## Limits
 
 The clients loaded the skill and exchanged decisions in [isolated tests](docs/plans/03-results.md)
-with scripted model responses. Autonomous behavior can vary. Project names
+with scripted model responses. The [synthetic comparison](docs/plans/06-results.md)
+also found extra retrieval costs. Autonomous behavior can vary. Project names
 filter retrieval but do not enforce access control. Use a private store.
 See [privacy, updates, and troubleshooting](docs/installation.md).
 

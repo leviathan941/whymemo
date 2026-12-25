@@ -38,11 +38,17 @@ database access are needed. Do not install or reconfigure anything.
 
 ## Writes
 
-1. Search for the intended key and related choices first. A first save
+1. Choose a stable lowercase ASCII key of at most 120 bytes, without
+   spaces. Engram normalizes keys and can truncate longer ones. Start
+   the body with `Key: demo1/at-13/beta-timeout` using the exact key
+   you will send as `topic_key`. Keep original ticket casing in sources.
+   Search for the intended key and related choices first. A first save
    in a known new store requires confirmed native detection or an explicit
    process binding such as `engram mcp --tools=core --project demo1` for
    the test project. For that first search and save omit the per-call project and
-   use the verified binding. An unknown project alone is no authorization
+   use the verified binding. If the confirmed fresh binding returns
+   `unknown_project`, do not repeat equivalent searches before the
+   first save. An unknown project alone is no authorization
    to initialize one. If the binding is uncertain, stop the write.
 2. Measure the exact body's UTF-8 bytes locally without logging its contents.
    Above 50,000 bytes, condense or split independent findings before writing.
@@ -56,5 +62,9 @@ database access are needed. Do not install or reconfigure anything.
    `id`, `expected_project` and revised `content`. There is no atomic
    stale-write guard.
 5. Check errors and `truncation.truncated`. Search and read back to confirm
-   identity, scope, and complete content. On an uncertain result, reconcile
-   before retrying. Never count truncated or unverified writes as successful.
+   the body key matches the stored topic exactly, including case. Verify
+   identity, scope, and complete content. Even a failed wrapper or timeout
+   can leave a committed write. Before any retry search the exact key,
+   read back the current record and skip a matching write. If you cannot
+   establish the outcome, stop and report it. Never count truncated or
+   unverified writes as successful.

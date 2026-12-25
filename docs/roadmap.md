@@ -9,9 +9,10 @@ and adds [repository checks](../.github/workflows/ci.yml). The
 [isolated checks](plans/02-results.md). The [installation trial](plans/03-results.md)
 covers local sources on Linux. [History import](plans/04-history-import.md)
 has passed [synthetic trials](plans/04-results.md). The [explicit audit](plans/05-audit.md)
-has been [tested on disposable records](plans/05-results.md). Next is
-[comparative evaluation](plans/06-evaluation.md).
-No release has shipped.
+has been [tested on disposable records](plans/05-results.md).
+The [synthetic comparison](plans/06-results.md) supports local
+[distribution preparation](plans/07-distribution.md). Live client
+evaluation and a private pilot remain open. No release has shipped.
 
 ## Milestones
 

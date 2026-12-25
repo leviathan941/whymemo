@@ -73,6 +73,10 @@ configure clients or exercise live models.
 
 ## Before submitting
 
+For changes affecting client context or retrieval, see the optional
+[synthetic comparison](checks/evaluation/README.md). Its isolated runner
+measures client requests and scripted calls. It does not grade live models.
+
 Update the matching plan and user documentation. Include the checks you ran
 and the client versions you tested. Distinguish scripted tool execution from
 observed model behavior. Never publish personal memory or client profiles.

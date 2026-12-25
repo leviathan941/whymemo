@@ -119,6 +119,19 @@ class EngramSmokeTest(unittest.IsolatedAsyncioTestCase):
         self.assertIn(revised, record["result"])
         self.assertEqual(record["history"][0]["content"], CONTENT)
 
+    async def test_provider_normalizes_topic_but_preserves_body_case(self) -> None:
+        key = "demo1/AT-13/beta-timeout"
+        body = f"Key: {key}\nSources: AT-13"
+        await self.call(
+            name="mem_save", title="Timeout", content=body,
+            topic_key=key, capture_prompt=False,
+        )
+        hits = await self.call(name="mem_search", query="timeout", response_format="compact")
+        (hit,) = hits["results"]
+        self.assertEqual(hit["topic_key"], key.lower())
+        record = await self.call(name="mem_get_observation", id=hit["id"])
+        self.assertIn(body, record["result"])
+
     async def ledger(self, **request: object) -> list[dict[str, Any]] | str:
         script = ROOT / "skills" / "whymemo-import" / "scripts" / "ledger.py"
         child = await asyncio.create_subprocess_exec(

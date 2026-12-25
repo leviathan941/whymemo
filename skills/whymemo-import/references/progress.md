@@ -34,7 +34,8 @@ Check the returned unit IDs and states. No omitted unit advances.
 Keep one writer per source. After checking matches and conflicts, use the
 returned ticket for that exact unit. Stage technical keys only, never
 content or personal identifiers. Keys use ASCII letters, digits, dot,
-slash, underscore and hyphen, begin alphanumerically and fit 256 characters.
+slash, underscore and hyphen and begin alphanumerically. Respect the
+provider's stricter key limits before staging.
 
 ```json
 {"op":"stage","ticket":"returned-ticket","keys":["demo1/queue/release"]}
