@@ -1,8 +1,8 @@
 # WhyMemo product specification
 
 This document defines intended behavior. The [roadmap](roadmap.md) separates
-the first release from later work. The [feasibility plan](plans/00-feasibility.md)
-identifies assumptions still awaiting verification.
+the first release from later work. The [feasibility results](plans/00-results.md)
+document the pilot interface and remaining assumptions.
 
 ## Purpose and boundaries
 

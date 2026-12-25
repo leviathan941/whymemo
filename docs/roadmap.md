@@ -1,9 +1,10 @@
 # WhyMemo roadmap
 
 The [specification](specification.md) defines intended behavior. This roadmap
-tracks delivery in the repository. The only detailed plan so far is
-[Phase 00](plans/00-feasibility.md). All experiments and implementation
-remain pending.
+tracks delivery in the repository. [Phase 00](plans/00-feasibility.md)
+supports proceeding with standalone Engram MCP for the pilot.
+See the [results and limitations](plans/00-results.md) and the next
+[foundation plan](plans/01-foundation.md). Skill implementation is pending.
 
 ## Milestones
 
