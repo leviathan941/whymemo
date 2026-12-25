@@ -49,8 +49,8 @@ establish an agreement.
 Use a concise, self-contained record in the user's or project's language.
 Every decision needs an identity, a choice, its rationale, status, origin,
 scope, and a way to trace the evidence. Mark unknown provenance explicitly.
-Include other fields only when useful. These are logical fields. Their
-mapping to Engram is subject to the feasibility study.
+Include other fields only when useful. The [architecture](architecture.md)
+maps these logical fields to the pilot provider.
 
 | Fields | Meaning |
 | --- | --- |

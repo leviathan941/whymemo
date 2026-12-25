@@ -3,8 +3,8 @@
 Engineering memory for AI coding agents. Preserve decisions, rejected
 alternatives, and the reasoning behind them across sessions and checkouts.
 
-**Status — planning.** This repository contains the design and work plan.
-There are no installable skills or releases yet.
+**Status — pre-alpha.** The repository contains the design, feasibility
+results, and contributor checks. There are no installable skills or releases yet.
 
 ## What should an agent remember?
 
@@ -21,7 +21,7 @@ and reopen the question.
 
 ## Documentation
 
-[Specification](docs/specification.md) · [Roadmap](docs/roadmap.md) · [Contributing](AGENTS.md)
+[Specification](docs/specification.md) · [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md)
 
 ## License
 

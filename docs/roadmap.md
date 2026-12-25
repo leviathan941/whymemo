@@ -3,8 +3,9 @@
 The [specification](specification.md) defines intended behavior. This roadmap
 tracks delivery in the repository. [Phase 00](plans/00-feasibility.md)
 supports proceeding with standalone Engram MCP for the pilot.
-See the [results and limitations](plans/00-results.md) and the next
-[foundation plan](plans/01-foundation.md). Skill implementation is pending.
+The [foundation](plans/01-foundation.md) documents the [architecture](architecture.md)
+and adds [repository checks](../.github/workflows/ci.yml). The next phase is the
+[core skill](plans/02-core-memory.md). No skill has shipped.
 
 ## Milestones
 
@@ -19,9 +20,9 @@ See the [results and limitations](plans/00-results.md) and the next
 | 06 · Evaluation | P0 | 02–03 for core, then 04–05 for extensions | Compare real outcomes and context costs against baselines before enabling global use. |
 | 07 · Distribution | P0 for GitHub and skills.sh, P1 for plugins | 03 and relevant 06 checks | Verify installation from the published source and release tag. Document supported agents and limitations. |
 
-The initial documentation is part of the foundation. The remaining foundation
-work depends on the feasibility decision. Evaluation and distribution repeat
-for each release. Core users need not wait for import or audit.
+The [feasibility results](plans/00-results.md) cover transport and storage.
+Evaluation and distribution repeat for each release. Core users need not wait
+for import or audit.
 
 ## Client support for the first release
 
@@ -56,6 +57,10 @@ These are planning targets. No release has shipped.
 | `v1.0.0` | Stable record format, documented compatibility, and repeatable evaluation. |
 
 ## Installation and publication checklist
+
+- [ ] In phase 03, after the core prototype trial, write `CONTRIBUTING.md`
+  using the verified development, packaging, and testing workflow. Link it
+  from the README before the first public release.
 
 - [ ] Document supported Engram versions, installation, storage location,
   privacy settings, prerequisites, and troubleshooting on each tested platform.

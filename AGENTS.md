@@ -35,6 +35,23 @@ repository. Keep end-user activation instructions separate from this file.
 
 ## Verification
 
+Run the [CI checks](.github/workflows/ci.yml) from the repository root
+with Git and Python 3.11 or later. Set up the environment once.
+
+```sh
+python3 -m venv .local/venv
+.local/venv/bin/python -m pip install -r checks/requirements.txt
+.local/venv/bin/python -B -m unittest discover -s checks/tests -v
+```
+
+For provider changes on Linux, also run the separate smoke test with
+a verified Engram 3.9.0 binary and a disposable store.
+
+```sh
+WHYMEMO_ENGRAM=/absolute/path/to/engram \
+  .local/venv/bin/python -B -m unittest discover -s checks/tests -p engram_smoke.py -v
+```
+
 - For documentation, check links, terminology, release claims, task status,
   and whitespace. Review the full diff, including new files.
 - For executable changes, add focused tests for observable behavior and
