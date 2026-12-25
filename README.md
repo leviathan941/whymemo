@@ -3,9 +3,14 @@
 Engineering memory for AI coding agents. Preserve decisions, rejected
 alternatives, and the reasoning behind them across sessions and checkouts.
 
-**Pre-alpha.** The [WhyMemo skill](skills/whymemo/SKILL.md) works with local
+**Pre-alpha.** The WhyMemo skills work with local
 [Engram](https://github.com/Gentleman-Programming/engram) memory. The pilot
 covers Codex CLI and Claude Code on Linux. No release has shipped.
+
+| Skill | When to use it |
+| --- | --- |
+| [whymemo](skills/whymemo/SKILL.md) | Recall a decision, check its assumptions, or preserve a significant choice. |
+| [whymemo-import](docs/import.md) | Explicitly import selected conversations or supplied material. Requires Python 3.11+ for progress tracking. |
 
 ## What should an agent remember?
 
@@ -53,7 +58,8 @@ Use your client's invocation prefix in both sessions.
 
 Check that the answer recovers the rationale and the trigger. If delivery
 has changed, the agent should explain why the old reasoning may no longer
-hold. The skill does not scan past conversations.
+hold. Routine recall never scans past conversations. The optional
+[history importer](docs/import.md) installs separately.
 
 ## Limits
 

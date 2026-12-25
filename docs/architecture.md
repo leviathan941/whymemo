@@ -19,6 +19,13 @@ audit, code review, or a particular repository. Its routine workflow never
 scans past conversations. Keep provider commands in a dedicated reference
 inside the skill. No additional database or adapter framework is required.
 
+The optional [importer](import.md) ships its own copy of the provider
+instructions so either skill can be installed alone. It uses a separate
+metadata ledger because even an exchange with no findings needs a
+checkpoint. Engram remains the only source of engineering knowledge.
+The ledger cannot atomically commit provider changes. The importer stages
+record keys before a write and reconciles each key when resuming.
+
 ## Decision procedure
 
 1. Establish the project and read/write permissions. Preserve a reviewer's

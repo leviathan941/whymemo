@@ -1,6 +1,6 @@
 # Install WhyMemo from a local checkout
 
-The pilot uses one skill directory and one private Engram store. Installing
+The pilot uses self-contained skills and one private Engram store. Installing
 the skill makes the instructions available to a client. Connecting Engram
 lets that client retrieve and save decisions. Both steps are necessary.
 
@@ -118,7 +118,9 @@ export DISABLE_TELEMETRY=1
 npx skills@latest add "$WHYMEMO" --list
 ```
 
-Expect one skill named `whymemo`. Run the line for each desired client.
+Expect `whymemo` and `whymemo-import`. For the core skill, run the line
+for each desired client. See [explicit import](import.md) for installing
+the importer alone or alongside the core skill.
 Inspect the destination before confirming. Decline unrelated optional skills.
 
 ```sh
@@ -149,7 +151,9 @@ diff -r "$WHYMEMO/skills/whymemo" "$DEST/whymemo"
 ```
 
 If the destination exists, inspect it before updating. A clean comparison
-prints nothing. The copy must contain the manifest and all three references.
+prints nothing. The core copy must contain the manifest and all three references.
+For the importer replace `whymemo` in the copy commands with `whymemo-import`.
+Keep its `agents`, `references`, and `scripts` directories together.
 
 ## Verify the first decision
 
@@ -207,6 +211,8 @@ For a manual copy, move only the verified `whymemo` folder to a backup
 outside the skill search paths. To update, repeat the manual copy and
 comparison. Remove optional instruction lines you added if retiring WhyMemo.
 
+For the importer, use `whymemo-import` as the skill name during removal.
+Keep its [progress ledger](import.md#progress-and-recovery) for future runs.
 Removing a skill leaves the MCP registration and data in place. If no other
 workflow uses a server you registered here, disconnect it separately with
 `codex mcp remove engram` or `claude mcp remove engram --scope user`.

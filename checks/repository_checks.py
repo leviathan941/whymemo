@@ -7,7 +7,10 @@ from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlsplit
 
 from markdown_it import MarkdownIt
-from skills_ref import validate
+from strictyaml import Bool, Map, YAMLError, load
+from skills_ref.errors import ParseError
+from skills_ref.parser import parse_frontmatter
+from skills_ref.validator import validate_metadata
 
 
 class RepositoryChecks:
@@ -57,10 +60,30 @@ class RepositoryChecks:
                 shutil.copyfile(self.root / path, target)
             if not (skill / "SKILL.md").is_file():
                 return [f"skills/{name}: missing SKILL.md"]
-            errors.extend(validate(skill_dir=skill))
+            errors.extend(self.check_manifest(skill=skill))
             for doc in skill.rglob("*.md"):
                 errors.extend(self.check_document(root=skill, path=doc.relative_to(skill)))
             return [f"skills/{name}: {problem}" for problem in errors]
+
+    def check_manifest(self, skill: Path) -> list[str]:
+        try:
+            manifest = (skill / "SKILL.md").read_text(encoding="utf-8")
+            metadata, _ = parse_frontmatter(content=manifest)
+        except ParseError as error:
+            return [str(error)]
+        if skill.name == "whymemo-import":
+            # Validate Claude's extension separately from the standard fields.
+            if metadata.pop("disable-model-invocation", None) != "true":
+                return ["Claude Code requires disable-model-invocation: true"]
+            policy = skill / "agents" / "openai.yaml"
+            schema = Map({"policy": Map({"allow_implicit_invocation": Bool()})})
+            try:
+                config = load(policy.read_text(encoding="utf-8"), schema=schema)
+            except (OSError, YAMLError) as error:
+                return [f"Invalid agents/openai.yaml: {error}"]
+            if config.data["policy"]["allow_implicit_invocation"]:
+                return ["Codex requires allow_implicit_invocation: false"]
+        return validate_metadata(metadata=metadata, skill_dir=skill)
 
     def check_whitespace(self, path: Path, text: str) -> list[str]:
         return [

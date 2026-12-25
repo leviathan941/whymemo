@@ -72,9 +72,10 @@ class EngramSmokeTest(unittest.IsolatedAsyncioTestCase):
         try:
             await asyncio.wait_for(self.server.wait(), timeout=TIMEOUT_SECONDS)
         except TimeoutError:
-            self.server.kill()
-            await self.server.wait()
-            raise
+            if self.server.returncode is None:
+                self.server.kill()
+                await self.server.wait()
+                raise
         self.assertEqual(self.server.returncode, 0)
 
     async def request(self, method: str, params: dict[str, Any]) -> dict[str, Any]:
@@ -117,3 +118,74 @@ class EngramSmokeTest(unittest.IsolatedAsyncioTestCase):
         record = await self.call(name="mem_get_observation", id=hit["id"], include_history=True)
         self.assertIn(revised, record["result"])
         self.assertEqual(record["history"][0]["content"], CONTENT)
+
+    async def ledger(self, **request: object) -> list[dict[str, Any]] | str:
+        script = ROOT / "skills" / "whymemo-import" / "scripts" / "ledger.py"
+        child = await asyncio.create_subprocess_exec(
+            sys.executable, "-B", script, cwd=self.home, env=self.env,
+            stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
+        )
+        try:
+            async with asyncio.timeout(TIMEOUT_SECONDS):
+                result, _ = await child.communicate(json.dumps(request).encode())
+        finally:
+            if child.returncode is None:
+                child.kill()
+                await child.wait()
+        self.assertEqual(child.returncode, 0)
+        return json.loads(result)
+
+    async def test_interrupted_import(self) -> None:
+        unit = {"id": "turn-9", "revision": "r3"}
+        check = dict(op="check", store="fixture", project=PROJECT, source="chat", units=[unit])
+        (pending,) = await self.ledger(**check)
+        key = "demo1/queue/release"
+        await self.ledger(op="stage", ticket=pending["ticket"], keys=[key])
+        body = f"Key: {key}\n{CONTENT}"
+        saved = await self.call(
+            name="mem_save", title="Delivery decision", type="decision",
+            content=body, topic_key=key, capture_prompt=False,
+        )
+        # A new process sees the unfinished unit after the provider has committed.
+        (retry,) = await self.ledger(**check)
+        self.assertEqual(retry["state"], "resume")
+        (planned,) = retry["planned"]
+        hits = await self.call(
+            name="mem_search", project=PROJECT, query=planned, response_format="compact",
+        )
+        (hit,) = hits["results"]
+        self.assertEqual(hit["sync_id"], saved["sync_id"])
+        self.assertEqual(hit["project"], PROJECT)
+        self.assertEqual(hit["topic_key"], key)
+        record = await self.call(name="mem_get_observation", id=hit["id"], include_history=True)
+        self.assertIn(body, record["result"])
+        self.assertIn(f"Project: {PROJECT}", record["result"])
+        self.assertEqual(record["history"], [])
+        await self.ledger(op="finish", ticket=retry["ticket"], keys=[planned])
+        self.assertEqual(
+            await self.ledger(**check),
+            [{"id": unit["id"], "state": "skip", "keys": [key]}],
+        )
+
+    async def test_import_write_boundaries(self) -> None:
+        saved = await self.call(
+            name="mem_save", title="Boundary", content=CONTENT,
+            topic_key="demo1/queue/boundary", capture_prompt=False,
+        )
+        args = {"id": saved["id"], "expected_project": "unrelated", "content": "other"}
+        refusal = await self.request(
+            method="tools/call", params={"name": "mem_update", "arguments": args},
+        )
+        self.assertTrue(refusal["isError"])
+        current = await self.call(name="mem_get_observation", id=saved["id"])
+        self.assertIn(CONTENT, current["result"])
+        await self.call(
+            name="mem_update", id=saved["id"], expected_project=PROJECT, content="new evidence",
+        )
+        fresh = await self.call(name="mem_get_observation", id=saved["id"])
+        self.assertNotEqual(current["result"], fresh["result"])
+        large = await self.call(
+            name="mem_save", title="Oversized fixture", content="x" * 50_001,
+            topic_key="demo1/queue/oversize", capture_prompt=False,
+        )
+        self.assertTrue(large["truncation"]["truncated"])

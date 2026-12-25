@@ -7,7 +7,9 @@ The [foundation](plans/01-foundation.md) documents the [architecture](architectu
 and adds [repository checks](../.github/workflows/ci.yml). The
 [core skill prototype](plans/02-core-memory.md) has undergone
 [isolated checks](plans/02-results.md). The [installation trial](plans/03-results.md)
-covers local sources on Linux. Next is [explicit history import](plans/04-history-import.md).
+covers local sources on Linux. [History import](plans/04-history-import.md)
+has passed [synthetic trials](plans/04-results.md). Next is
+[explicit audit](plans/05-audit.md).
 No release has shipped.
 
 ## Milestones
@@ -44,9 +46,9 @@ separately. A passing result in one client does not establish support in the oth
 
 Explicit invocation and instruction loading passed in both clients.
 Automatic selection by live models remains open. Use the same skill
-content and decision format in both clients. For later
-releases, test explicit-only invocation of `whymemo-import` and `whymemo-audit`
-in each client. Document any differences in historical chat access.
+content and decision format in both clients. The [import trials](plans/04-results.md)
+cover explicit-only activation and history access limitations. Repeat these
+activation checks for `whymemo-audit` in each client.
 
 ## Release targets
 

@@ -27,7 +27,11 @@ YAML and text files, and local Markdown link and image paths. They skip
 remote URLs, heading fragments, and examples inside fenced code blocks.
 
 The suite creates disposable synthetic skill directories under `.local/`.
-It validates the actual core skill as well. A missing production skill
+It validates both real skills and exercises the import ledger in temporary
+homes. For the importer it checks Claude Code's `disable-model-invocation`
+extension separately before passing the remaining metadata to `skills-ref`.
+It also verifies the Codex opt-in policy. Standalone generic validators
+may reject the Claude-specific field. A missing production skill
 message now warrants investigation. These checks do not install anything
 in an agent profile.
 
@@ -62,7 +66,9 @@ The test creates a disposable home and database, checks the reported
 database location, disables update checks, and starts a standalone stdio
 server. It saves a synthetic decision, searches for it, checks the owner
 and full body, then updates it and verifies the earlier version. It stops
-the server and removes its temporary directory. It does not configure
+the server and removes its temporary directory. Additional tests cover
+interrupted import, wrong project updates, stale reads and size limits.
+The suite does not configure
 clients or exercise live models.
 
 ## Before submitting

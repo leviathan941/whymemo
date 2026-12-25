@@ -1,2 +1,3 @@
 markdown-it-py==4.4.0
+strictyaml==1.7.3
 skills-ref @ https://codeload.github.com/agentskills/agentskills/tar.gz/83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref&sha256=b1c1829fc7ae2223d1a14f62d6e079522883ce0cbb2e372d02d18b756ad34149

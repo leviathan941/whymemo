@@ -53,6 +53,24 @@ class SyntheticSkillTest(unittest.TestCase):
         self.doc.rename(self.skill / "draft.md")
         self.assertIn("missing SKILL.md", "\n".join(self.checks.run()))
 
+    def test_import_needs_both_client_guards(self) -> None:
+        folder = self.skill.rename(self.skill.with_name("whymemo-import"))
+        manifest = folder / "SKILL.md"
+        body = VALID.replace("name: sample", "name: whymemo-import")
+        manifest.write_text(body, encoding="utf-8")
+        self.assertIn("disable-model-invocation", "\n".join(self.checks.run()))
+        manifest.write_text(
+            body.replace("description:", "disable-model-invocation: true\ndescription:"),
+            encoding="utf-8",
+        )
+        self.assertIn("agents/openai.yaml", "\n".join(self.checks.run()))
+        policy = folder / "agents" / "openai.yaml"
+        policy.parent.mkdir()
+        policy.write_text("policy:\n  allow_implicit_invocation: true\n", encoding="utf-8")
+        self.assertIn("allow_implicit_invocation", "\n".join(self.checks.run()))
+        policy.write_text("policy:\n  allow_implicit_invocation: false\n", encoding="utf-8")
+        self.assertEqual(self.checks.run(), [])
+
     def test_missing_resource_and_script(self) -> None:
         self.evidence.rename(self.skill / "elsewhere.md")
         self.doc.write_text(VALID + "Run `scripts/probe.py`.\n", encoding="utf-8")
