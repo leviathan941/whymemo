@@ -4,8 +4,10 @@ The [specification](specification.md) defines intended behavior. This roadmap
 tracks delivery in the repository. [Phase 00](plans/00-feasibility.md)
 supports proceeding with standalone Engram MCP for the pilot.
 The [foundation](plans/01-foundation.md) documents the [architecture](architecture.md)
-and adds [repository checks](../.github/workflows/ci.yml). The next phase is the
-[core skill](plans/02-core-memory.md). No skill has shipped.
+and adds [repository checks](../.github/workflows/ci.yml). The
+[core skill prototype](plans/02-core-memory.md) has undergone
+[isolated checks](plans/02-results.md). Next is
+[installation and documentation](plans/03-installation.md). No release has shipped.
 
 ## Milestones
 

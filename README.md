@@ -3,8 +3,9 @@
 Engineering memory for AI coding agents. Preserve decisions, rejected
 alternatives, and the reasoning behind them across sessions and checkouts.
 
-**Status — pre-alpha.** The repository contains the design, feasibility
-results, and contributor checks. There are no installable skills or releases yet.
+**Status — pre-alpha.** The [core skill](skills/whymemo/SKILL.md) is a
+prototype for Codex and Claude Code using local Engram memory. No release
+has shipped. See the [pilot results and limitations](docs/plans/02-results.md).
 
 ## What should an agent remember?
 

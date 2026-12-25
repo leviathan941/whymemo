@@ -2,8 +2,9 @@
 
 The [specification](specification.md) defines when to record a choice and
 how to reconsider it. This document maps that policy to the behavior
-observed in [phase 00](plans/00-results.md). It describes a design for
-the first skill. Only the provider transport has been exercised.
+observed in [phase 00](plans/00-results.md). The [core skill](../skills/whymemo/SKILL.md)
+implements this policy through instructions. See the [prototype checks](plans/02-results.md)
+for the distinction between transport checks and behavioral evaluation.
 
 ## Responsibilities
 
