@@ -133,6 +133,18 @@ Record model versions, actual usage where available, and whether automatic
 activation improves results enough to justify the extra context. Investigate
 fresh-store errors and repeat capture over more than one project.
 
-The private pilot remains separate and requires an explicit request naming
-the sources. Do not publish, tag, or change global settings as part of this
-evaluation. See [distribution readiness](07-distribution.md).
+### Separately authorized private pilot
+
+The pilot used the installed skills and a local core MCP server.
+We verified stored content and ownership, replayed
+the same import boundaries without new writes, and retrieved the same
+record from two checkouts using an explicit project designation. A query
+in the other project returned no matching records.
+
+Fresh agents used the installed instructions and a local MCP bridge to
+recover prior reasoning. This tests explicit use on real material.
+It does not establish automatic project routing, autonomous behavior in
+both clients, or a measured advantage over another memory system.
+Unfinished exchanges were left open. Provider relationship suggestions
+were not adjudicated. Source material and per-record results stay private.
+See [distribution readiness](07-distribution.md).

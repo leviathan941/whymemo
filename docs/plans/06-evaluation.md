@@ -1,8 +1,8 @@
 # Phase 06 · Comparative evaluation
 
-**Status — synthetic comparison complete.** See the [results and limits](06-results.md)
-and [reproduction guide](../../checks/evaluation/README.md). Live model runs
-inside both clients and the private pilot remain open. Checked items cover
+**Status — synthetic comparison and private pilot complete.** See the
+[results and limits](06-results.md) and [reproduction guide](../../checks/evaluation/README.md).
+Matched live model runs inside both clients remain open. Checked items cover
 the evidence described in the results, including prior single-arm tests.
 
 Measure the incremental value of WhyMemo using
@@ -56,10 +56,11 @@ manual simulations. Do not claim a benefit from an unmeasured baseline.
 
 - [x] Summarize evidence for proceeding, revising, or delaying distribution.
   Identify any missing access and prerequisites for the private pilot.
-- [ ] Evaluate only explicitly authorized materials in a private environment.
+- [x] Evaluate only explicitly authorized materials in a private environment.
   Keep all private data local and omit source identities from the report.
 - [x] Update the roadmap and prepare phase 07 checks. Global configuration,
   external publication, and release actions require separate authorization.
 
 **Acceptance.** Report readiness and unresolved risks for each client.
-The evaluation itself changes no user's permanent environment.
+Keep the synthetic runner isolated. Personal installation and real imports
+require separate authorization.

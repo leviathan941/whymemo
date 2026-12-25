@@ -60,5 +60,7 @@ WHYMEMO_ENGRAM=/absolute/path/to/engram \
 - Use isolated storage and configuration for experiments. Never use personal
   memory as a test database. Keep real conversations, identifiers, private
   paths, credentials, and raw logs out of examples, CI, and published results.
+  Omit project names from evaluation reports, including fixture names.
+  Describe private pilots without identifying their sources.
 - Document user-visible changes with the corresponding work. Distinguish
   verified support from proposed behavior and known limitations.

@@ -11,8 +11,9 @@ covers local sources on Linux. [History import](plans/04-history-import.md)
 has passed [synthetic trials](plans/04-results.md). The [explicit audit](plans/05-audit.md)
 has been [tested on disposable records](plans/05-results.md).
 The [synthetic comparison](plans/06-results.md) supports local
-[distribution preparation](plans/07-distribution.md). Live client
-evaluation and a private pilot remain open. No release has shipped.
+[distribution preparation](plans/07-distribution.md). A separate private
+pilot verified import and recall. Matched live client evaluation remains
+open. No release has shipped.
 
 ## Milestones
 
