@@ -72,8 +72,10 @@ hook, or HTTP server is needed.
   reconstruction. A CLI timeline can shorten a body and add neighboring
   records. Reserve CLI statistics and authorized exports for diagnostics.
   An export can include unrelated records and omit earlier revisions.
-- On a confirmed new project, bind the process to it and omit the per-call
-  project on the first `mem_save`. Set `capture_prompt: false` on every
+- For a new Git checkout, verify the project, path and source returned by
+  a compact search without an override. Use confirmed native detection
+  or a dedicated process binding. Omit the per-call project on the first
+  `mem_save`. Set `capture_prompt: false` on every
   save. Confirm the returned identity and scoped read-back. An
   `unknown_project` error alone never authorizes creating a project.
 - Update a verified ID with `mem_update` and `expected_project`. Count

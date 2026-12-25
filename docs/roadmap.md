@@ -6,8 +6,9 @@ supports proceeding with standalone Engram MCP for the pilot.
 The [foundation](plans/01-foundation.md) documents the [architecture](architecture.md)
 and adds [repository checks](../.github/workflows/ci.yml). The
 [core skill prototype](plans/02-core-memory.md) has undergone
-[isolated checks](plans/02-results.md). Next is
-[installation and documentation](plans/03-installation.md). No release has shipped.
+[isolated checks](plans/02-results.md). The [installation trial](plans/03-results.md)
+covers local sources on Linux. Next is [explicit history import](plans/04-history-import.md).
+No release has shipped.
 
 ## Milestones
 
@@ -37,11 +38,13 @@ separately. A passing result in one client does not establish support in the oth
 - [ ] **Claude Code** — verify personal and project installation, discovery of
   `/whymemo`, optional activation through `CLAUDE.md`, and retrieval in a
   fresh session. Follow the [Claude Code skills guide](https://code.claude.com/docs/en/skills).
-- [ ] **Shared memory** — save a decision in one client and retrieve it in
+- [x] **Shared memory** — save a decision in one client and retrieve it in
   the other from a different checkout of the same project. Repeat in reverse.
   Verify that unrelated projects stay out of default results.
 
-Use the same skill content and decision format in both clients. For later
+Explicit invocation and instruction loading passed in both clients.
+Automatic selection by live models remains open. Use the same skill
+content and decision format in both clients. For later
 releases, test explicit-only invocation of `whymemo-import` and `whymemo-audit`
 in each client. Document any differences in historical chat access.
 
@@ -60,25 +63,25 @@ These are planning targets. No release has shipped.
 
 ## Installation and publication checklist
 
-- [ ] In phase 03, after the core prototype trial, write `CONTRIBUTING.md`
+- [x] In phase 03, after the core prototype trial, write `CONTRIBUTING.md`
   using the verified development, packaging, and testing workflow. Link it
   from the README before the first public release.
 
-- [ ] Document supported Engram versions, installation, storage location,
+- [x] Document supported Engram versions, installation, storage location,
   privacy settings, prerequisites, and troubleshooting on each tested platform.
-- [ ] Provide an English README with a realistic example, quick start, skill
+- [x] Provide an English README with a realistic example, quick start, skill
   list, limitations, and links to configuration and privacy guidance.
-- [ ] Document explicit invocation and optional automatic activation through
+- [x] Document explicit invocation and optional automatic activation through
   a short instruction. Preserve existing settings and avoid duplicate installs.
-- [ ] Validate each skill against the [Agent Skills specification](https://agentskills.io/specification).
+- [x] Validate each skill against the [Agent Skills specification](https://agentskills.io/specification).
   Test local installation, individual skills, and the complete collection
   outside the source checkout. Check packaged resources in copy and symlink modes.
-- [ ] Test manual installation without Node.js and global and project installs
+- [x] Test manual installation without Node.js and global and project installs
   for both clients via the [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
   using `-a codex` and `-a claude-code` separately.
-  Include listing, selecting a skill, pinning a tag, and disabling installer
-  telemetry in the instructions.
-- [ ] Verify first use across sessions, updates, removal, and preservation of
+  Include listing, selecting a skill and disabling installer telemetry.
+- [ ] Document tag pinning after verifying the first published tag.
+- [x] Verify first use across sessions, updates, removal, and preservation of
   existing records. Document data deletion separately.
 - [ ] Check CI, Apache-2.0 licensing, third-party notices, synthetic examples,
   and absence of private data. Prepare release notes and a changelog.

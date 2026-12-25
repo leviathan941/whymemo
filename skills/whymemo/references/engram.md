@@ -1,7 +1,9 @@
 # Local Engram operations
 
-Use the configured standalone Engram 3.9.0 core MCP tools, possibly
-prefixed by the client. No extended tools, hooks, exports, or direct
+Use the configured standalone Engram core MCP tools, possibly prefixed
+by the client. The pilot used 3.9.0. If a required operation or ownership
+check is unavailable, report the gap and skip the affected action.
+No extended tools, hooks, exports, or direct
 database access are needed. Do not install or reconfigure anything.
 
 ## Scope and reads
@@ -14,8 +16,13 @@ database access are needed. Do not install or reconfigure anything.
 - A first lookup can create database files. Git detection can write local
   Git metadata. If even bookkeeping writes are forbidden and a safe read
   cannot be guaranteed, skip access and disclose the limitation.
-- Start with `mem_search` using `project`, `query`, `response_format: compact`
-  and a small `limit` such as 3. Try separate stable terms or exact word
+- For a new Git checkout with native detection, first run `mem_search`
+  with a harmless probe term, no project override, `response_format: compact`
+  and `limit: 1`.
+  Verify the returned project, path and source against the workspace before
+  using any results. Stop on an unexpected or ambiguous binding.
+- Search using `project`, `query`, `response_format: compact` and a small
+  `limit` such as 3. Try separate stable terms or exact word
   forms when needed. Check partial matches and narrow incomplete results.
   An empty result, unknown project, and tool error are distinct. Never
   broaden scope to work around an error.
@@ -32,9 +39,10 @@ database access are needed. Do not install or reconfigure anything.
 ## Writes
 
 1. Search for the intended key and related choices first. A first save
-   in a known new store requires a confirmed process binding such as
-   `engram mcp --tools=core --project demo1` for the test project. Omit the per-call
-   project on that first save. An unknown project alone is no authorization
+   in a known new store requires confirmed native detection or an explicit
+   process binding such as `engram mcp --tools=core --project demo1` for
+   the test project. For that first search and save omit the per-call project and
+   use the verified binding. An unknown project alone is no authorization
    to initialize one. If the binding is uncertain, stop the write.
 2. Measure the exact body's UTF-8 bytes locally without logging its contents.
    Above 50,000 bytes, condense or split independent findings before writing.
